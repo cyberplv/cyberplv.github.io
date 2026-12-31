@@ -3,221 +3,831 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cybersecurity portfolio of Pendem Lalu Venkata Karthik — network security, ethical hacking, and defensive security learning.">
-  <title>Karthik | Cybersecurity Portfolio</title>
+  <meta name="description" content="Pendem Lalu Venkata Karthik, cybersecurity student focused on network security, VAPT, and SOC operations. Creator of NetSentinel.">
+  <title>Karthik | Built live</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080d12; --panel: #101923; --panel2: #142230; --text: #e7eef5;
-      --muted: #a5b4c2; --accent: #00f5a0; --accent2: #43b7ff; --border: #263746;
-      --shadow: 0 18px 50px rgba(0,0,0,.22);
+      --page: #0E0E10;
+      --card: #151518;
+      --text: #F2F1EE;
+      --muted: #9C9AA3;
+      --line: #2A2A30;
+      --red: #E3261B;
+      --orange: #FF5B1F;
+      --blue: #4C8DFF;
+      --cyan: #46D6EE;
+      --display: "Archivo", Impact, "Arial Narrow", sans-serif;
+      --body: "Instrument Sans", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Inter, ui-sans-serif, system-ui, Arial, sans-serif; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { width: min(1100px, 92%); margin: auto; }
-    .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--border); }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:70px; }
-    .brand { color:var(--accent); font-weight:900; letter-spacing:.12em; }
-    .navlinks { display:flex; flex-wrap:wrap; gap:18px; }
-    .navlinks a { color:var(--text); font-size:.92rem; }
-    .theme-switch { display:flex; gap:7px; flex-wrap:wrap; }
-    button { cursor:pointer; border:1px solid var(--border); color:var(--text); background:var(--panel); padding:8px 11px; border-radius:9px; font-weight:650; }
-    button:hover, button.active { border-color:var(--accent); color:var(--accent); }
-    .hero { padding:86px 0 62px; display:grid; grid-template-columns:1.5fr .8fr; gap:32px; align-items:center; }
-    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; font-weight:800; }
-    h1 { font-size:clamp(2.35rem,6vw,4.5rem); line-height:1.08; margin:14px 0; letter-spacing:-.045em; }
-    h1 span { color:var(--accent); }
-    h2 { font-size:clamp(1.65rem,3vw,2.25rem); margin:0 0 18px; }
-    h3 { margin:0 0 8px; }
-    p { color:var(--muted); }
-    .lead { font-size:1.12rem; max-width:680px; }
-    .hero-card, .card, .skill, .credential { background:var(--panel); border:1px solid var(--border); border-radius:17px; box-shadow:var(--shadow); }
-    .hero-card { padding:25px; }
-    .terminal-head { color:var(--accent); font-family:ui-monospace,monospace; font-size:.9rem; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px; }
-    .terminal-line { color:var(--muted); font-family:ui-monospace,monospace; font-size:.91rem; overflow-wrap:anywhere; }
-    .terminal-line b { color:var(--accent); }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
-    .primary { background:var(--accent); color:#06120d; border-color:var(--accent); padding:11px 17px; }
-    .primary:hover { color:#06120d; filter:brightness(1.08); text-decoration:none; }
-    .secondary { padding:11px 17px; }
-    section { padding:58px 0; border-top:1px solid var(--border); }
-    .section-intro { max-width:720px; margin-top:-8px; margin-bottom:25px; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .card { padding:22px; }
-    .card p { margin-bottom:0; }
-    .tagrow { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-    .tag { font-size:.78rem; padding:5px 9px; border-radius:99px; border:1px solid var(--border); color:var(--muted); background:var(--panel2); }
-    .skills { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
-    .skill { padding:20px; }
-    .skill h3 { color:var(--accent); }
-    .status { display:inline-block; font-size:.75rem; border:1px solid #8a7133; color:#ffd778; border-radius:99px; padding:3px 9px; margin-bottom:10px; }
-    .credential { padding:18px; }
-    .credential small { color:var(--muted); display:block; margin-top:5px; }
-    .timeline { border-left:2px solid var(--accent); padding-left:22px; }
-    .timeline .card { margin-bottom:14px; }
-    .contactbox { background:linear-gradient(135deg,var(--panel),var(--panel2)); border:1px solid var(--border); border-radius:18px; padding:28px; }
-    footer { border-top:1px solid var(--border); padding:25px 0; color:var(--muted); font-size:.9rem; }
-    body[data-theme="professional"] {
-      --bg:#f4f7fb; --panel:#fff; --panel2:#eaf0f7; --text:#172638; --muted:#526477;
-      --accent:#075fc7; --accent2:#087e8b; --border:#d7e0ea; --shadow:0 12px 32px rgba(25,55,85,.08);
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    body[data-theme="redblue"] {
-      --bg:#090d17; --panel:#111a2b; --panel2:#19243a; --text:#edf1fa; --muted:#aeb9cb;
-      --accent:#ff5268; --accent2:#4aa8ff; --border:#2b3a55; --shadow:0 18px 50px rgba(0,0,0,.25);
+    body.film { cursor: none; }
+    a { color: var(--text); }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+    .wrap { width: min(100% - 3rem, 1120px); margin: 0 auto; }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin: 0;
     }
-    body[data-theme="redblue"] .blue { color:var(--accent2); }
-    body[data-theme="redblue"] .red { color:var(--accent); }
-    @media (max-width:800px) {
-      .hero { grid-template-columns:1fr; padding-top:55px; }
-      .grid { grid-template-columns:1fr; }
-      .skills { grid-template-columns:1fr; }
-      .nav { align-items:flex-start; flex-direction:column; padding:14px 0; }
-      .navlinks { gap:12px; }
+
+    /* ---------- Build states: hidden until an agent finishes the piece ---------- */
+    .b { transition: opacity 0.35s ease; }
+    .js .b:not(.done) { opacity: 0; }
+    .js .giant { clip-path: inset(0 0 100% 0); }
+
+    /* ---------- Agents ---------- */
+    #agents { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    .agent { position: absolute; left: 0; top: 0; will-change: transform; }
+    .agent .ghost, .agent .main { position: absolute; left: 0; top: 0; }
+    .agent .ghost { transform: translate(-8px, -6px); opacity: 0.28; }
+    .agent svg { display: block; }
+
+    /* ---------- Selection boxes ---------- */
+    .sel {
+      position: fixed; z-index: 40; pointer-events: none;
+      border: 1.5px solid var(--blue);
+    }
+    .sel.num { border-color: var(--red); }
+    .sel.fill { background: rgba(21, 21, 24, 0.94); }
+    .sel .badge {
+      position: absolute; left: 0; top: -22px;
+      font: 500 11px/1 var(--mono);
+      background: var(--cyan); color: #0E0E10;
+      padding: 3px 5px; white-space: nowrap;
+    }
+
+    /* ---------- Bottom bar ---------- */
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: rgba(14, 14, 16, 0.94);
+      border-top: 1px solid var(--line);
+      padding: 0.6rem 1.25rem;
+      font: 500 12px/1.2 var(--mono);
+      color: var(--muted);
+      backdrop-filter: blur(6px);
+    }
+    .bar .meter { flex: 1; display: flex; flex-direction: column; gap: 6px; max-width: 420px; }
+    .bar .line { height: 2px; background: var(--line); overflow: hidden; }
+    .bar .line i { display: block; height: 100%; width: 100%; background: var(--orange); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.2s linear; }
+    .bar .state { color: var(--text); }
+    .bar button {
+      font: inherit; color: var(--text); background: none;
+      border: 1px solid var(--line); padding: 0.35rem 0.7rem; border-radius: 3px; cursor: pointer;
+    }
+    .bar button:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ---------- Header and hero ---------- */
+    .hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .topnav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 0;
+    }
+    .topnav .brand { font: 800 1.1rem/1 var(--display); text-decoration: none; }
+    .topnav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; flex-wrap: wrap; }
+    .topnav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+    .topnav a:hover { color: var(--text); }
+
+    .giant {
+      position: absolute; left: 50%; top: 14vh; transform: translateX(-50%);
+      font-family: var(--display); font-weight: 800; font-stretch: 62%;
+      font-size: min(30vw, 420px); line-height: 0.9;
+      color: var(--red); white-space: nowrap; pointer-events: none;
+      clip-path: inset(0 0 100% 0); z-index: 0; letter-spacing: -0.02em;
+    }
+    .giant.in {
+      animation: wipe 0.9s ease-out forwards, flicker 0.7s 0.9s steps(1) 2 both;
+    }
+    @keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+    @keyframes flicker { 0%, 100% { opacity: 0.95; } 25% { opacity: 0.25; } 50% { opacity: 0.95; } 75% { opacity: 0.4; } }
+
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+      padding: 6rem 0 4rem;
+    }
+    .hi { font-family: "Caveat Brush", cursive; font-size: 1.9rem; color: var(--orange); transform: rotate(-3deg); margin: 0 0 0.4rem; }
+    .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; font-family: var(--mono); }
+    .name { font-size: clamp(2.2rem, 5vw, 3.8rem); margin: 0 0 0.9rem; }
+    .role { color: var(--orange); font-weight: 600; margin: 0 0 1rem; }
+    .intro { color: var(--muted); max-width: 52ch; margin: 0 0 1.75rem; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: 0.7rem 1.25rem; border-radius: 3px;
+      background: var(--orange); color: #0E0E10;
+    }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn:hover { filter: brightness(1.08); }
+
+    .stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat .num { font: 800 2.2rem/1 var(--display); color: var(--orange); }
+    .stat .lbl { color: var(--muted); font-size: 0.9rem; }
+
+    .portrait {
+      position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 420px; justify-self: end;
+      background: var(--card); border: 1px solid var(--line); overflow: hidden;
+    }
+    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .portrait .mono-initials {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font: 800 6rem/1 var(--display); color: var(--red);
+    }
+
+    /* ---------- Sections ---------- */
+    section.layer { padding: 6rem 0 0; }
+    .heading { font-size: clamp(2rem, 4.2vw, 3rem); margin: 0 0 2rem; }
+    .lead { color: var(--muted); max-width: 62ch; margin: 0 0 1rem; }
+
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tab {
+      font-size: 0.9rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted);
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; }
+    .card h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .card .stack { font: 500 0.8rem/1.4 var(--mono); color: var(--cyan); margin: 0 0 0.9rem; }
+    .card p { color: var(--muted); margin: 0 0 1rem; font-size: 0.97rem; }
+
+    .screen {
+      background: var(--page); border: 1px solid var(--line); border-radius: 8px;
+      padding: 0.8rem; display: grid; gap: 0.5rem;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font: 500 0.82rem/1.3 var(--mono); }
+    .row .muted { color: var(--muted); }
+    .pill { padding: 0.12rem 0.45rem; border-radius: 3px; font-size: 0.72rem; border: 1px solid currentColor; }
+    .pill.high { color: #FF8A8A; }
+    .pill.med { color: #FFD43B; }
+    .pill.low { color: #5EE6B0; }
+    .chip { display: inline-block; font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.65rem; margin: 0 0.35rem 0.4rem 0; color: var(--muted); }
+
+    /* Draft to live comparison */
+    .compare {
+      --p: 8%;
+      position: relative; height: 320px; border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; background: var(--card);
+    }
+    .compare .live, .compare .draft { position: absolute; inset: 0; padding: 1.5rem; }
+    .compare .live { background: var(--page); }
+    .compare .live h4 { font: 800 1.2rem/1.2 var(--display); margin: 0 0 1rem; }
+    .compare .live .screen { background: var(--card); }
+    .compare .draft { background: #1B1B1F; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+    .compare .draft .box { background: #2B2B31; border-radius: 4px; margin-bottom: 0.7rem; }
+    .compare .handle {
+      position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px;
+      background: var(--orange); transform: translateX(-1px);
+    }
+    .compare .tag { position: absolute; bottom: 0.8rem; font: 500 0.75rem/1 var(--mono); color: var(--muted); }
+    .compare .tag.l { left: 0.8rem; }
+    .compare .tag.r { right: 0.8rem; }
+
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .steps li { border-left: 2px solid var(--orange); padding: 0.2rem 0 0.2rem 0.9rem; color: var(--text); }
+
+    .quote {
+      background: var(--red); color: #0E0E10; padding: 1.5rem; border-radius: 4px;
+      transform: rotate(-1.5deg); font: 800 1.4rem/1.25 var(--display);
+    }
+
+    .jobs { display: grid; gap: 1rem; max-width: 46rem; }
+    .job { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; }
+    .job .when { font: 500 0.82rem/1 var(--mono); color: var(--orange); display: block; margin-bottom: 0.4rem; }
+    .job .what { font-weight: 600; display: block; }
+    .job .who { color: var(--muted); font-size: 0.95rem; }
+
+    .contact-rows { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .contact-rows a {
+      text-decoration: none; padding: 0.7rem 0.9rem; border: 1px solid var(--line);
+      border-radius: 6px; display: block;
+    }
+    .contact-rows a:hover { border-color: var(--orange); }
+    .built-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; max-width: 46rem;
+    }
+    .built-card h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .built-card p { margin: 0; color: var(--muted); }
+
+    footer.layer { padding: 4rem 0 6rem; }
+    footer .foot { color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- Layout breakpoints ---------- */
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; padding-top: 7rem; }
+      .portrait { justify-self: start; max-width: 300px; }
+      .topnav ul { display: none; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .wrap { width: min(100% - 2rem, 1120px); }
+      .bar { padding: 0.5rem 0.75rem; font-size: 11px; }
+      .bar .meter { max-width: none; }
+      .bar .state { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
-<body data-theme="terminal">
-  <div class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#home">KARTHIK<span style="color:var(--text)">.SEC</span></a>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-        <a href="#credentials">Credentials</a><a href="#education">Education</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="theme-switch" aria-label="Choose website theme">
-        <button class="active" data-set-theme="terminal">Terminal</button>
-        <button data-set-theme="professional">Professional</button>
-        <button data-set-theme="redblue">Red + Blue</button>
+<body>
+
+  <div id="agents" aria-hidden="true"></div>
+
+  <!-- Layer 0: hero -->
+  <div class="hero" data-layer id="top">
+    <div class="giant" id="giant">PORTFOLIO</div>
+
+    <nav class="topnav wrap" aria-label="Primary">
+      <a class="brand b" href="#top">KARTHIK</a>
+      <ul>
+        <li><a class="b" href="#projects">Projects</a></li>
+        <li><a class="b" href="#about">About</a></li>
+        <li><a class="b" href="#journey">Journey</a></li>
+        <li><a class="b" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hi b">Hi, I'm</p>
+        <h1 class="name b">Pendem Lalu Venkata Karthik</h1>
+        <p class="role b">Network security, SOC and VAPT</p>
+        <p class="kicker b">Cybersecurity student &middot; graduating 2027</p>
+        <p class="intro b">I build tools that find exposure, explain the risk, and recommend a fix. I am looking for an entry-level SOC Analyst, Network Security, or VAPT role.</p>
+        <div class="actions b">
+          <a class="btn" href="#projects">See projects</a>
+          <a class="btn ghost" href="resume.pdf">Download resume</a>
+        </div>
+        <div class="stats">
+          <div class="stat b"><span class="num b" data-n="9"></span><span class="lbl b">certifications</span></div>
+          <div class="stat b"><span class="num b" data-n="35000" data-suf="+"></span><span class="lbl b">blog views</span></div>
+          <div class="stat b"><span class="num b" data-n="6"></span><span class="lbl b">Hack The Box labs</span></div>
+        </div>
+      </div>
+
+      <div class="portrait b">
+        <img src="me.jpg" alt="Karthik" onerror="this.style.display='none'">
+        <span class="mono-initials">KP</span>
       </div>
     </div>
   </div>
 
-  <main>
-    <header class="container hero" id="home">
-      <div>
-        <div class="eyebrow">Cybersecurity • Network Security • Ethical Hacking</div>
-        <h1>Pendem Lalu<br><span>Venkata Karthik</span></h1>
-        <p class="lead">B.Tech Computer Science and Engineering student building practical skills in network security, ethical hacking, vulnerability assessment and web application security.</p>
-        <div class="actions">
-          <a class="primary" href="#projects">Explore my projects</a>
-          <a class="secondary" href="https://www.linkedin.com/in/pendem-laluvenkata-39a589361" target="_blank" rel="noopener">LinkedIn profile ↗</a>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <div class="terminal-head">karthik@portfolio:~$ whoami</div>
-        <div class="terminal-line"><b>Focus:</b> Network & application security</div>
-        <div class="terminal-line"><b>Learning:</b> Red Team / Blue Team</div>
-        <div class="terminal-line"><b>Tools:</b> Nmap, Burp Suite, Wireshark</div>
-        <div class="terminal-line"><b>Rank:</b> HTB Hacker (as reported)</div>
-        <div class="terminal-line"><b>Status:</b> Open to entry-level opportunities</div>
-      </aside>
-    </header>
+  <!-- Layer 1: projects -->
+  <section id="projects" class="layer wrap" data-layer>
+    <h2 class="heading b">Projects</h2>
 
-    <section id="about">
-      <div class="container">
-        <div class="eyebrow">01 / About</div><h2>About me</h2>
-        <p class="section-intro">I am a Computer Science and Engineering student interested in cybersecurity and network security. My learning focus includes ethical hacking, penetration-testing fundamentals, VAPT and web application security. I am developing my practical experience through hands-on learning and personal lab projects.</p>
-        <div class="grid">
-          <article class="card"><h3 class="red">Red Team interests</h3><p>Ethical hacking, reconnaissance, network assessment, web application security and penetration-testing fundamentals.</p></article>
-          <article class="card"><h3 class="blue">Blue Team interests</h3><p>Network visibility, traffic analysis, security monitoring fundamentals and understanding defensive security workflows.</p></article>
-          <article class="card"><h3>Career objective</h3><p>Seeking an entry-level cybersecurity, SOC, VAPT or network-security trainee opportunity where I can learn and contribute.</p></article>
-        </div>
-      </div>
-    </section>
+    <div class="tabs b">
+      <span class="tab b">All</span>
+      <span class="tab b">Security</span>
+      <span class="tab b">Web and writing</span>
+    </div>
 
-    <section id="skills">
-      <div class="container">
-        <div class="eyebrow">02 / Capabilities</div><h2>Technical skills</h2>
-        <p class="section-intro">Skills and tools listed in my resume. Practical proficiency should be discussed in the context of projects and labs.</p>
-        <div class="skills">
-          <article class="skill"><h3>Networking</h3><p>TCP/IP, OSI Model, IPv4, subnetting, DNS, DHCP, HTTP/HTTPS, TCP/UDP and network troubleshooting.</p></article>
-          <article class="skill"><h3>Security tools</h3><p>Nmap, Burp Suite, Wireshark and Hack The Box.</p></article>
-          <article class="skill"><h3>Cybersecurity</h3><p>Ethical hacking, network security, VAPT, web application security and penetration-testing fundamentals.</p></article>
-          <article class="skill"><h3>Programming</h3><p>C++, Java and Python.</p></article>
-          <article class="skill"><h3>Additional skills</h3><p>Website designing and problem solving.</p></article>
-          <article class="skill"><h3>Learning direction</h3><p>Building practical Red Team and Blue Team skills through authorized labs and documented projects.</p></article>
+    <div class="cards">
+      <article class="card b big">
+        <h3 class="b">NetSentinel</h3>
+        <p class="stack b">Python &middot; Nmap &middot; Flask &middot; SQLite</p>
+        <p class="b">A network risk-assessment platform. It runs Nmap scans and rates each open service by severity, with the evidence and a fix.</p>
+        <div class="screen b">
+          <div class="row b"><span class="b">22/tcp ssh</span><span class="b pill low">LOW</span></div>
+          <div class="row b"><span class="b">3306/tcp mysql</span><span class="b pill med">MEDIUM</span></div>
+          <div class="row b"><span class="b">23/tcp telnet</span><span class="b pill high">HIGH</span></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section id="projects">
-      <div class="container">
-        <div class="eyebrow">03 / Practical work</div><h2>Cybersecurity projects</h2>
-        <p class="section-intro">These are planned portfolio projects, not claimed as completed work. Each card will link to its GitHub repository after the project is built and tested.</p>
-        <div class="grid">
-          <article class="card">
-            <span class="status">In progress / planned</span><h3>01. Network Vulnerability Scanner</h3>
-            <p>A Python and Nmap-based lab project to discover hosts, identify exposed services and document potential security findings on systems I own or am authorized to test.</p>
-            <div class="tagrow"><span class="tag">Python</span><span class="tag">Nmap</span><span class="tag">Networking</span></div>
-          </article>
-          <article class="card">
-            <span class="status">In progress / planned</span><h3>02. SOC Monitoring Home Lab</h3>
-            <p>A defensive-security lab to collect and review logs, investigate sample alerts and document basic incident-triage steps.</p>
-            <div class="tagrow"><span class="tag">Blue Team</span><span class="tag">Log analysis</span><span class="tag">Monitoring</span></div>
-          </article>
-          <article class="card">
-            <span class="status">In progress / planned</span><h3>03. Phishing URL Detection</h3>
-            <p>A Python learning project to inspect URL characteristics and flag suspicious indicators for further review. It will not claim that a URL is definitively safe or malicious.</p>
-            <div class="tagrow"><span class="tag">Python</span><span class="tag">URL analysis</span><span class="tag">Awareness</span></div>
-          </article>
+      <article class="card b big">
+        <h3 class="b">AI Stack Hub</h3>
+        <p class="stack b">Writing &middot; aistackhub.in</p>
+        <p class="b">A public blog with articles on cybersecurity careers, online safety, and AI tools.</p>
+        <div class="screen b">
+          <div class="row b"><span class="b">Total views</span><span class="b">35,000+</span></div>
+          <div class="b" style="margin-top:0.3rem;">
+            <span class="chip b">Careers</span><span class="chip b">Online safety</span><span class="chip b">AI tools</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section id="credentials">
-      <div class="container">
-        <div class="eyebrow">04 / Learning & credentials</div><h2>Certifications and achievements</h2>
-        <p class="section-intro">Credential descriptions below follow the wording in my resume. Exact award titles and verification links can be added after checking each issuing body's record.</p>
-        <div class="grid">
-          <article class="credential"><h3>CEH</h3><p>Certified Ethical Hacker — examination passed.</p><small>Resume wording; list as certification only if the official credential has been awarded.</small></article>
-          <article class="credential"><h3>Google Cybersecurity</h3><p>Google Cybersecurity Professional Certificate.</p><small>Add credential verification link when available.</small></article>
-          <article class="credential"><h3>ISC2</h3><p>ISC2 cybersecurity credential.</p><small>Confirm the exact credential name before publishing.</small></article>
-          <article class="credential"><h3>CCSC</h3><p>CCSC cybersecurity credential.</p><small>Confirm the full credential title and issuer.</small></article>
-          <article class="credential"><h3>Cisco</h3><p>Cisco cybersecurity training / certification.</p><small>Specify the exact course or certification earned.</small></article>
-          <article class="credential"><h3>Red Team Leader</h3><p>Red Team Leader certification, as listed in my resume.</p><small>Add issuer and verification details when available.</small></article>
-          <article class="credential"><h3>Hack The Box</h3><p>Hacker rank achievement.</p><small>Hands-on cybersecurity challenges and learning.</small></article>
+      <article class="card b big">
+        <h3 class="b">Hack The Box</h3>
+        <p class="stack b">Labs &middot; Academy</p>
+        <p class="b">Controlled lab work on enumeration, service discovery, and vulnerability identification.</p>
+        <div class="screen b">
+          <div class="row b"><span class="b">Labs completed</span><span class="b">6</span></div>
+          <div class="row b"><span class="b">Academy modules</span><span class="b">2</span></div>
+          <div class="row b"><span class="b">Rank</span><span class="b">Hacker</span></div>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <section id="education">
-      <div class="container">
-        <div class="eyebrow">05 / Education</div><h2>Education</h2>
-        <div class="timeline">
-          <article class="card">
-            <h3>B.Tech — Computer Science and Engineering</h3>
-            <p>Chalapathi Institute of Engineering and Technology</p>
-            <p><strong>Expected graduation:</strong> 2027</p>
-          </article>
+  <!-- Layer 2: draft to live -->
+  <section class="layer wrap" data-layer>
+    <h2 class="heading b">From draft to live</h2>
+    <div class="compare big b" data-slide>
+      <div class="live">
+        <h4>NetSentinel results</h4>
+        <div class="screen">
+          <div class="row"><span>22/tcp ssh</span><span class="pill low">LOW</span></div>
+          <div class="row"><span>3306/tcp mysql</span><span class="pill med">MEDIUM</span></div>
+          <div class="row"><span>23/tcp telnet</span><span class="pill high">HIGH</span></div>
         </div>
       </div>
-    </section>
+      <div class="draft">
+        <div class="box" style="height:2.2rem;"></div>
+        <div class="box" style="height:6rem;"></div>
+        <div class="box" style="height:2rem;width:70%;"></div>
+        <div class="box" style="height:2rem;width:85%;"></div>
+        <div class="box" style="height:2rem;width:55%;"></div>
+      </div>
+      <div class="handle"></div>
+      <span class="tag l">Draft</span>
+      <span class="tag r">Live</span>
+    </div>
+  </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="eyebrow">06 / Contact</div><h2>Let's connect</h2>
-        <div class="contactbox">
-          <p>Interested in entry-level cybersecurity, SOC analyst trainee, network security trainee or VAPT trainee opportunities.</p>
-          <p><strong>Email:</strong> <a href="mailto:plvkarthik@gmail.com">plvkarthik@gmail.com</a></p>
-          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/pendem-laluvenkata-39a589361" target="_blank" rel="noopener">linkedin.com/in/pendem-laluvenkata-39a589361</a></p>
-          <p><strong>GitHub:</strong> <a href="https://github.com/cyberplv" target="_blank" rel="noopener">github.com/cyberplv</a></p>
-        </div>
+  <!-- Layer 3: about -->
+  <section id="about" class="layer wrap" data-layer>
+    <h2 class="heading b">About</h2>
+    <div class="cards">
+      <div class="card b big">
+        <p class="lead b">I am interested in how systems fail. Most of my time goes to network reconnaissance, web application security, and the detection side of security operations.</p>
+        <p class="lead b">I learn by building and by testing in controlled labs, and I write about careers and online safety on my blog.</p>
       </div>
-    </section>
-  </main>
-  <footer><div class="container">© <span id="year"></span> Pendem Lalu Venkata Karthik · Built with HTML, CSS and JavaScript.</div></footer>
+      <div class="quote b big">Know what is exposed before you decide what to fix.</div>
+    </div>
+    <h3 class="b" style="font-size:1.4rem; margin: 3rem 0 1rem;">From idea to live</h3>
+    <ol class="steps">
+      <li class="b">Find the problem: a raw port scan does not say what to fix first.</li>
+      <li class="b">Scan safely: validate targets so the tool only tests what it should.</li>
+      <li class="b">Rate the risk: rules assign severity, a score, and the evidence.</li>
+      <li class="b">Recommend a fix: each finding comes with clear remediation advice.</li>
+      <li class="b">Track over time: store results so changes are easy to compare.</li>
+    </ol>
+  </section>
+
+  <!-- Layer 4: journey -->
+  <section id="journey" class="layer wrap" data-layer>
+    <h2 class="heading b">Journey</h2>
+    <div class="jobs">
+      <div class="job b big">
+        <span class="when b">Expected 2027</span>
+        <span class="what b">B.Tech, Computer Science and Engineering</span>
+        <span class="who b">Chalapathi Institute of Engineering and Technology, CGPA 7.5/10</span>
+      </div>
+      <div class="job b big">
+        <span class="when b">June 2026</span>
+        <span class="what b">Certified Ethical Hacker (CEH)</span>
+        <span class="who b">EC-Council</span>
+      </div>
+      <div class="job b big">
+        <span class="when b">May 2026</span>
+        <span class="what b">Google Cybersecurity Professional Certificate</span>
+        <span class="who b">Google / Coursera</span>
+      </div>
+      <div class="job b big">
+        <span class="when b">August 2025</span>
+        <span class="what b">ISC2 Certified in Cybersecurity (CC)</span>
+        <span class="who b">ISC2, exam passed, provisional result</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layer 5: contact -->
+  <section id="contact" class="layer wrap" data-layer>
+    <h2 class="heading b">Contact</h2>
+    <div class="contact-rows">
+      <a class="b" href="mailto:plvkarthik@gmail.com">plvkarthik@gmail.com</a>
+      <a class="b" href="https://www.linkedin.com/in/YOUR-ID">LinkedIn</a>
+      <a class="b" href="https://github.com/YOUR-USERNAME">GitHub</a>
+    </div>
+    <div class="built-card b big">
+      <h3>Built live</h3>
+      <p>Every part of this page was assembled by agent cursors while you watched. Use Replay in the bottom bar to watch it again.</p>
+    </div>
+  </section>
+
+  <footer class="layer wrap" data-layer>
+    <p class="foot b">Pendem Lalu Venkata Karthik &middot; Plain HTML, CSS, and JavaScript</p>
+  </footer>
+
+  <div class="bar" aria-live="polite">
+    <span id="agentCount">0 agents</span>
+    <span class="meter">
+      <span id="layerCount">0 / 0 layers</span>
+      <span class="line"><i id="progress"></i></span>
+    </span>
+    <span class="state" id="state">Building</span>
+    <button id="replay" type="button">Replay</button>
+  </div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const themeButtons = document.querySelectorAll("[data-set-theme]");
-    themeButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        document.body.dataset.theme = button.dataset.setTheme;
-        themeButtons.forEach(item => item.classList.toggle("active", item === button));
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var film = /[?&]film\b/.test(location.search);
+      var body = document.body;
+      var COLORS = ['#FFA94D', '#3BD9EC', '#A98BFF', '#FF7EB3', '#5EE6B0', '#FFD43B', '#FF8A80', '#7AA8FF'];
+      var MAX_AGENTS = 22;
+      var START_AGENTS = 10;
+      var MAX_PARALLEL = 3;
+
+      var layers = Array.prototype.slice.call(document.querySelectorAll('[data-layer]'));
+      var activated = layers.map(function () { return false; });
+      var items = Array.prototype.slice.call(document.querySelectorAll('.b'));
+      var agentsWrap = document.getElementById('agents');
+      var giant = document.getElementById('giant');
+      var ui = {
+        count: document.getElementById('agentCount'),
+        layers: document.getElementById('layerCount'),
+        progress: document.getElementById('progress'),
+        state: document.getElementById('state')
+      };
+
+      var agents = [];
+      var queue = [];
+      var current = new Set();
+      var running = 0;
+      var finished = false;
+      var sweeping = false;
+      var started = false;
+      var scrollAcc = 0;
+
+      // ---------- Helpers ----------
+      function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+      function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      function clampX(x) { return Math.max(8, Math.min(window.innerWidth - 26, x)); }
+      function clampY(y) { return Math.max(8, Math.min(window.innerHeight - 84, y)); }
+      function inView(e) {
+        var r = e.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight - 70 && r.right > 0 && r.left < window.innerWidth;
+      }
+      function animate(ms, fn) {
+        return new Promise(function (resolve) {
+          var t0 = performance.now();
+          function frame(now) {
+            var t = Math.min(1, (now - t0) / ms);
+            fn(t);
+            if (t < 1) requestAnimationFrame(frame); else resolve();
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+      function arrive(a, timeout) {
+        return new Promise(function (resolve) {
+          var settled = false;
+          a.resolve = function () { if (!settled) { settled = true; resolve(); } };
+          setTimeout(function () { if (!settled) { settled = true; a.resolve = null; resolve(); } }, timeout);
+        });
+      }
+      function svg(color, main) {
+        return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path d="M3 2 V19 L8 14.5 L11.5 22 L14.5 20.6 L11.2 13.3 H18 Z" fill="' + color + '" stroke="' +
+          (main ? '#FFFFFF' : 'rgba(255,255,255,0.4)') + '" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      }
+
+      // ---------- Agents ----------
+      function addAgent() {
+        if (agents.length >= MAX_AGENTS) return null;
+        var color = COLORS[agents.length % COLORS.length];
+        var el = document.createElement('div');
+        el.className = 'agent';
+        el.innerHTML = '<div class="ghost">' + svg(color, false) + '</div><div class="main">' + svg(color, true) + '</div>';
+        agentsWrap.appendChild(el);
+        var a = {
+          el: el,
+          x: window.innerWidth / 2 + (Math.random() * 160 - 80),
+          y: window.innerHeight / 2 + (Math.random() * 120 - 60),
+          tx: 0, ty: 0, busy: false, resolve: null
+        };
+        a.tx = a.x; a.ty = a.y;
+        agents.push(a);
+        return a;
+      }
+      function freeAgent() {
+        for (var i = 0; i < agents.length; i++) if (!agents[i].busy) return agents[i];
+        return null;
+      }
+      function takeHelpers(n) {
+        var list = [];
+        for (var i = 0; i < agents.length && list.length < n; i++) {
+          if (!agents[i].busy) { agents[i].busy = true; list.push(agents[i]); }
+        }
+        return list;
+      }
+      function step() {
+        for (var i = 0; i < agents.length; i++) {
+          var a = agents[i];
+          var dx = a.tx - a.x, dy = a.ty - a.y;
+          var k = a.busy ? 0.18 : 0.06;
+          a.x += dx * k; a.y += dy * k;
+          a.el.style.transform = 'translate3d(' + a.x + 'px,' + a.y + 'px,0)';
+          if (a.resolve && Math.hypot(dx, dy) < 2) {
+            var r = a.resolve; a.resolve = null; r();
+          }
+        }
+      }
+      // Idle agents hover near work in progress or unbuilt pieces on screen
+      function idleTick() {
+        if (finished) return;
+        var candidates = items.filter(function (e) { return !e.classList.contains('done') && inView(e); });
+        var active = Array.from(current);
+        agents.forEach(function (a) {
+          if (a.busy) return;
+          var pool = (active.length && Math.random() < 0.5) ? active : candidates;
+          if (pool.length) {
+            var e = pool[Math.floor(Math.random() * pool.length)];
+            var r = e.getBoundingClientRect();
+            a.tx = clampX(r.left + Math.random() * 40 - 12);
+            a.ty = clampY(r.top + Math.random() * 24 - 10);
+          } else {
+            a.tx = clampX(Math.random() * window.innerWidth);
+            a.ty = clampY(Math.random() * window.innerHeight);
+          }
+        });
+      }
+
+      // ---------- Build one piece ----------
+      function caretPoint(el) {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        var r = range.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) r = el.getBoundingClientRect();
+        return { x: clampX(r.right), y: clampY(r.top) };
+      }
+      function sweepSlider(el) {
+        sweeping = true;
+        animate(3400, function (t) {
+          var p = t < 0.5 ? 8 + 84 * ease(t * 2) : 92 - 42 * ease((t - 0.5) * 2);
+          el.style.setProperty('--p', p.toFixed(1) + '%');
+        }).then(function () { sweeping = false; });
+      }
+      async function build(el, a) {
+        a.busy = true;
+        var helpers = el.classList.contains('big') ? takeHelpers(2) : [];
+        var rect = el.getBoundingClientRect();
+        var fullW = Math.max(rect.width, 8), fullH = Math.max(rect.height, 8);
+
+        a.tx = clampX(rect.left); a.ty = clampY(rect.top);
+        await arrive(a, 2500);
+
+        // Draw the selection box, the agent follows its bottom-right corner
+        var box = document.createElement('div');
+        box.className = 'sel' + (el.dataset.n !== undefined ? ' num' : '');
+        var badge = document.createElement('span');
+        badge.className = 'badge';
+        box.appendChild(badge);
+        document.body.appendChild(box);
+        current.add(el);
+
+        await animate(520, function (t) {
+          var r = el.getBoundingClientRect();
+          var w = fullW * ease(t), h = fullH * ease(t);
+          box.style.left = r.left + 'px';
+          box.style.top = r.top + 'px';
+          box.style.width = Math.max(w, 2) + 'px';
+          box.style.height = Math.max(h, 2) + 'px';
+          badge.textContent = Math.round(w) + ' \u00d7 ' + Math.round(h);
+          a.tx = clampX(r.left + w - 4);
+          a.ty = clampY(r.top + h - 4);
+          helpers.forEach(function (hp, i) {
+            hp.tx = clampX(r.left + w * (i + 1) / 3);
+            hp.ty = clampY(r.top + h + 10 + i * 6);
+          });
+        });
+
+        // Dark fill, then the box goes away to reveal the piece
+        box.classList.add('fill');
+        await sleep(160);
+        box.style.transition = 'opacity 0.2s';
+        box.style.opacity = '0';
+        await sleep(200);
+        box.remove();
+
+        // Reveal the piece in the way that suits it
+        if (el.dataset.n !== undefined) {
+          var target = Number(el.dataset.n);
+          var suffix = el.dataset.suf || '';
+          el.classList.add('done');
+          await animate(900, function (t) {
+            el.textContent = Math.round(target * ease(t)).toLocaleString('en-US') + suffix;
+          });
+        } else if (el.dataset.text !== undefined) {
+          var text = el.dataset.text;
+          el.classList.add('done');
+          for (var i = 0; i < text.length; i++) {
+            el.textContent += text[i];
+            if (i % 2 === 0) {
+              var c = caretPoint(el);
+              a.tx = c.x; a.ty = c.y;
+            }
+            await sleep(18);
+          }
+        } else {
+          el.classList.add('done');
+          await sleep(160);
+        }
+
+        current.delete(el);
+        if (el.hasAttribute('data-slide')) sweepSlider(el);
+        helpers.forEach(function (hp) { hp.busy = false; });
+        a.busy = false;
+      }
+
+      // ---------- Queue ----------
+      function pump() {
+        while (running < MAX_PARALLEL && queue.length) {
+          var el = queue.shift();
+          if (el.classList.contains('done')) continue;
+          var a = freeAgent();
+          if (!a) { queue.unshift(el); break; }
+          running++;
+          build(el, a).then(function () {
+            running--;
+            pump();
+            checkFinish();
+          });
+        }
+        updateBar();
+      }
+      function activate(i) {
+        if (activated[i]) return;
+        activated[i] = true;
+        for (var n = 0; n < 2; n++) addAgent();
+        layers[i].querySelectorAll('.b').forEach(function (el) { queue.push(el); });
+        pump();
+      }
+      function checkLayers() {
+        var vh = window.innerHeight;
+        var atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+        layers.forEach(function (layer, i) {
+          if (activated[i]) return;
+          var top = layer.getBoundingClientRect().top;
+          if (top < vh * 0.8 || atBottom) activate(i);
+        });
+      }
+
+      // ---------- Bar and finish ----------
+      function updateBar() {
+        var done = 0;
+        items.forEach(function (e) { if (e.classList.contains('done')) done++; });
+        var total = Math.max(items.length, 1);
+        ui.count.textContent = agents.length + (agents.length === 1 ? ' agent' : ' agents');
+        ui.layers.textContent = done + ' / ' + items.length + ' layers';
+        ui.progress.style.transform = 'scaleX(' + (done / total) + ')';
+      }
+      function checkFinish() {
+        if (finished || running > 0 || queue.length) return;
+        if (!activated.every(Boolean)) return;
+        if (items.some(function (e) { return !e.classList.contains('done'); })) return;
+        finish();
+      }
+      function finish() {
+        finished = true;
+        ui.state.textContent = 'Live';
+        var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        agents.forEach(function (a) {
+          a.busy = true;
+          a.tx = cx + (Math.random() * 60 - 30);
+          a.ty = cy + (Math.random() * 40 - 20);
+        });
+        setTimeout(function () {
+          agents.slice(1).forEach(function (a) { a.el.remove(); });
+          var keep = agents[0];
+          agents.length = 0;
+          if (!keep) { updateBar(); return; }
+          agents.push(keep);
+          keep.el.querySelector('.main path').setAttribute('fill', '#FFFFFF');
+          keep.el.querySelector('.ghost').remove();
+          keep.tx = cx; keep.ty = cy;
+          updateBar();
+        }, 2200);
+      }
+
+      // ---------- Replay ----------
+      function replay() {
+        finished = false;
+        queue.length = 0;
+        running = 0;
+        current.clear();
+        agents.forEach(function (a) { a.el.remove(); });
+        agents.length = 0;
+        activated = layers.map(function () { return false; });
+        items.forEach(function (e) {
+          e.classList.remove('done');
+          if (e.dataset.n !== undefined) e.textContent = '0';
+          else if (e.dataset.text !== undefined) e.textContent = '';
+        });
+        var compare = document.querySelector('.compare');
+        if (compare) compare.style.setProperty('--p', '8%');
+        giant.classList.remove('in');
+        void giant.offsetWidth;
+        giant.classList.add('in');
+        ui.state.textContent = 'Building';
+        started = false;
+        scrollAcc = 0;
+        window.scrollTo(0, 0);
+        for (var i = 0; i < START_AGENTS; i++) addAgent();
+        setTimeout(function () { activate(0); }, 900);
+        updateBar();
+      }
+
+      // ---------- Reduced motion: show everything with no agents ----------
+      if (reduce) {
+        items.forEach(function (e) {
+          if (e.dataset.n !== undefined) e.textContent = Number(e.dataset.n).toLocaleString('en-US') + (e.dataset.suf || '');
+          else if (e.dataset.text !== undefined) e.textContent = e.dataset.text;
+          e.classList.add('done');
+        });
+        ui.state.textContent = 'Live';
+        ui.count.textContent = '0 agents';
+        ui.layers.textContent = items.length + ' / ' + items.length + ' layers';
+        ui.progress.style.transform = 'scaleX(1)';
+        giant.style.clipPath = 'none';
+        document.getElementById('replay').style.display = 'none';
+        return;
+      }
+
+      // ---------- Setup ----------
+      items.forEach(function (el) {
+        if (el.dataset.n !== undefined) {
+          el.textContent = '0';
+        } else if (el.children.length === 0) {
+          el.dataset.text = el.textContent.trim();
+          el.textContent = '';
+        }
       });
-    });
+
+      for (var s = 0; s < START_AGENTS; s++) addAgent();
+      giant.classList.add('in');
+      setTimeout(function () { activate(0); }, 900);
+      document.getElementById('replay').addEventListener('click', replay);
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey) {
+          film = !film;
+          body.classList.toggle('film', film);
+        }
+      });
+      if (film) body.classList.add('film');
+
+      setInterval(idleTick, 900);
+
+      // ---------- Main loop ----------
+      var lastT = performance.now();
+      var lastCheck = 0;
+      function loop(now) {
+        var dt = Math.min(64, now - lastT);
+        lastT = now;
+        step();
+        if (now - lastCheck > 200) { lastCheck = now; checkLayers(); }
+
+        // Slow self-scroll mode (?film or the F key)
+        if (film && !started && activated[0] && !layers[0].querySelector('.b:not(.done)')) started = true;
+        if (film && started) {
+          var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+          if (!atEnd) {
+            var speed = sweeping ? 25 : (running > 0 ? 110 : 190);
+            scrollAcc += speed * dt / 1000;
+            if (scrollAcc >= 1) {
+              var whole = Math.floor(scrollAcc);
+              window.scrollBy(0, whole);
+              scrollAcc -= whole;
+            }
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+      updateBar();
+    })();
   </script>
+
 </body>
 </html>
+
